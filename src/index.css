@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=VT323&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-void: #030306;
+  --surface-console: #0c0a0d;
+  --text-bone: #e7e2d5;
+  --text-amber: #e6c670;
+  --accent-crimson: #c22820;
+  --accent-crt: #7fe3a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-bone);
+  font-family: 'Courier Prime', ui-monospace, SFMono-Regular, Menlo, monospace;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Special Elite', 'Courier Prime', serif;
+}
+
+.font-crt {
+  font-family: 'VT323', 'Courier Prime', monospace;
+}
+
+/* Subtle CRT scanline texture */
+.scanline-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+  opacity: 0.42;
+}
+
+/* Classic FNaF rolling horizontal static tear bar on Menu / ESC Menu */
+@keyframes fnafScanBar {
+  0% {
+    transform: translateY(-12vh);
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: translateY(108vh);
+    opacity: 0.2;
+  }
+}
+
+.fnaf-scan-bar {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: fnafScanBar 6.5s linear infinite;
+}
+
+/* Game Horror Letter Effects */
+@keyframes letterRevealFlicker {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+    filter: brightness(2.2) blur(1px);
+  }
+  45% {
+    opacity: 0.85;
+    transform: translateY(-1px) scale(1);
+  }
+  65% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1) blur(0);
+  }
+}
+
+@keyframes letterHorrorTwitch {
+  0%,
+  88%,
+  100% {
+    transform: translate(0, 0);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  }
+  90% {
+    transform: translate(-1.5px, 0.5px);
+    text-shadow:
+      -2px 0 rgba(255, 48, 36, 0.78),
+      2px 0 rgba(96, 210, 255, 0.65),
+      0 2px 10px rgba(0, 0, 0, 0.95);
+  }
+  92% {
+    transform: translate(1.5px, -0.5px);
+    text-shadow:
+      2px 0 rgba(255, 48, 36, 0.85),
+      -2px 0 rgba(96, 210, 255, 0.7),
+      0 2px 10px rgba(0, 0, 0, 0.95);
+  }
+  94% {
+    transform: translate(0, 0);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  }
+}
+
+@keyframes letterSingleFlicker {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  20% {
+    opacity: 0.18;
+    filter: brightness(0.4);
+  }
+  40% {
+    opacity: 0.92;
+    filter: brightness(1.4);
+  }
+  58% {
+    opacity: 0.24;
+  }
+  78% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes menuEnterSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.horror-letter {
+  display: inline-block;
+  animation: letterRevealFlicker 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.horror-letter-flicker {
+  display: inline-block;
+  animation: letterSingleFlicker 0.36s steps(2, end) infinite;
+  color: #ffd9b3;
+  text-shadow:
+    -2px 0 rgba(255, 48, 36, 0.85),
+    2px 0 rgba(96, 210, 255, 0.7),
+    0 0 12px rgba(230, 198, 112, 0.55);
+}
+
+.horror-title-glitch {
+  animation: letterHorrorTwitch 5.2s infinite;
+}
+
+.menu-enter {
+  animation: menuEnterSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.menu-btn-active {
+  text-shadow:
+    -1px 0 rgba(255, 55, 45, 0.55),
+    1px 0 rgba(120, 215, 255, 0.45),
+    0 0 14px rgba(255, 255, 255, 0.32);
+}
+
+@keyframes langPanelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes langSwitchFlash {
+  0% {
+    opacity: 0.72;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.lang-panel-enter {
+  transform-origin: top center;
+  animation: langPanelIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lang-switch-sweep {
+  pointer-events: none;
+  animation: langSwitchFlash 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Snappy CCTV monitor flip-in animation */
+@keyframes monitorFlipIn {
+  0% {
+    transform: translateY(22px) scaleY(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-monitor-flip {
+  transform-origin: bottom center;
+  animation: monitorFlipIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinemaLineIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cinema-subtitle-in {
+  animation: cinemaLineIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cinema-film-grain {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 245, 220, 0.05) 1px, transparent 0);
+  background-size: 3px 3px;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horror-letter,
+  .horror-letter-flicker,
+  .horror-title-glitch,
+  .menu-enter,
+  .lang-panel-enter,
+  .lang-switch-sweep,
+  .fnaf-scan-bar,
+  .animate-monitor-flip,
+  .cinema-subtitle-in {
+    animation: none !important;
+  }
+}
+
+/* Custom thin dark scrollbar for modals */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a090d;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2a35;
+}

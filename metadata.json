@@ -1,0 +1,6 @@
+{
+  "name": "Five Nights at Pip’s Kindergarten",
+  "description": "A 3D survival-horror game set in Pip’s Kindergarten. Survive the night shift, manage power, cameras, and doors, perform daytime chores, and keep the animatronics out.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
